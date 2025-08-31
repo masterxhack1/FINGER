@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>كشف الكذب - Tick</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Cyberpunk Grid Background -->
+    <div class="cyberpunk-grid"></div>
+    
+    <!-- Enhanced Decorative Elements -->
+    <div class="cyberpunk-decoration top-5 left-5"></div>
+    <div class="cyberpunk-decoration top-10 right-10 rotate-45"></div>
+    <div class="cyberpunk-decoration bottom-5 left-1/4 rotate-90"></div>
+    <div class="cyberpunk-decoration bottom-10 right-1/4 rotate-minus-45"></div>
+    <div class="cyberpunk-decoration" style="top: 50%; left: 20px; transform: rotate(12deg);"></div>
+    <div class="cyberpunk-decoration" style="top: 33%; right: 20px; transform: rotate(-12deg);"></div>
+    
+    <!-- Enhanced Floating Particles -->
+    <div class="particle particle-1"></div>
+    <div class="particle particle-2"></div>
+    <div class="particle particle-3"></div>
+    <div class="particle particle-4"></div>
+    <div class="particle particle-5"></div>
+    <div class="particle particle-6"></div>
+    <div class="particle particle-7"></div>
+    <div class="particle particle-8"></div>
+    <div class="particle" style="top: 15%; left: 80%; animation-delay: 0.3s;"></div>
+    <div class="particle" style="top: 85%; right: 80%; animation-delay: 2.5s;"></div>
+    <div class="particle" style="top: 60%; left: 10%; animation-delay: 1.2s;"></div>
+    <div class="particle" style="top: 40%; right: 15%; animation-delay: 1.8s;"></div>
+    
+    <div class="container">
+        <!-- Header -->
+        <header class="page-header">
+            <div class="header-nav">
+                <button class="back-button" onclick="goHome()">
+                    <i class="fas fa-arrow-right"></i>
+                    العودة
+                </button>
+                
+                <div class="page-title">
+                    <i class="fas fa-shield-alt"></i>
+                    <h1>كشف الكذب</h1>
+                </div>
+            </div>
+        </header>
+
+        <!-- Instructions -->
+        <section class="instructions" id="instructions">
+            <div class="cyberpunk-card instruction-card">
+                <i class="fas fa-eye instruction-icon"></i>
+                <h2>تعليمات الفحص</h2>
+                <p>ضع إصبعك على البصمة من 5 إلى 10 ثوانٍ للتحقق من صدق إجابتك</p>
+            </div>
+        </section>
+
+        <!-- Scanning Area -->
+        <section class="scanning-area">
+            <div class="scanner-container">
+                <!-- Magic Circles (hidden initially) -->
+                <div class="magic-circle magic-circle-1" id="circle1"></div>
+                <div class="magic-circle magic-circle-2" id="circle2"></div>
+                <div class="magic-circle magic-circle-3" id="circle3"></div>
+                
+                <!-- Fingerprint Scanner -->
+                <div class="fingerprint" id="fingerprint-scanner" onclick="startScan()">
+                    <i class="fas fa-fingerprint"></i>
+                    <div class="scan-progress" id="scan-progress"></div>
+                    <svg class="progress-ring" id="progress-ring">
+                        <circle cx="50%" cy="50%" r="45%" fill="none" stroke="var(--neon-green)" stroke-width="3" stroke-dasharray="0 628"></circle>
+                    </svg>
+                </div>
+                
+                <!-- Scanning Status -->
+                <div class="scanning-status" id="scanning-status">
+                    <div class="status-card">
+                        <div class="status-dot-small"></div>
+                        <span id="status-text">جاري الفحص... <span id="progress-percent">0</span>%</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Result Modal -->
+    <div class="result-modal" id="result-modal">
+        <div class="result-box">
+            <!-- Decorative Elements around result -->
+            <div class="result-decoration result-decoration-1"></div>
+            <div class="result-decoration result-decoration-2"></div>
+            
+            <i class="fas fa-bolt result-icon"></i>
+            <h2>نتيجة الفحص</h2>
+            
+            <div class="result-text" id="result-text">صادق</div>
+            
+            <p class="result-description" id="result-description">
+                تم التحقق من صدق إجابتك بنجاح
+            </p>
+            
+            <div class="result-buttons">
+                <button class="cyberpunk-button" onclick="resetScan()">
+                    فحص جديد
+                </button>
+                <button class="cyberpunk-button secondary" onclick="goHome()">
+                    العودة للرئيسية
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="lie-detection.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>من أحب - Tick</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Cyberpunk Grid Background -->
+    <div class="cyberpunk-grid"></div>
+    
+    <!-- Enhanced Decorative Elements -->
+    <div class="cyberpunk-decoration top-5 left-5"></div>
+    <div class="cyberpunk-decoration top-10 right-10 rotate-45"></div>
+    <div class="cyberpunk-decoration bottom-5 left-1/4 rotate-90"></div>
+    <div class="cyberpunk-decoration bottom-10 right-1/4 rotate-minus-45"></div>
+    <div class="cyberpunk-decoration" style="top: 50%; left: 20px; transform: rotate(12deg);"></div>
+    <div class="cyberpunk-decoration" style="top: 33%; right: 20px; transform: rotate(-12deg);"></div>
+    <div class="cyberpunk-decoration" style="top: 70%; left: 50%; transform: rotate(60deg);"></div>
+    <div class="cyberpunk-decoration" style="bottom: 30%; right: 50%; transform: rotate(-30deg);"></div>
+    
+    <!-- Enhanced Floating Particles -->
+    <div class="particle particle-1"></div>
+    <div class="particle particle-2"></div>
+    <div class="particle particle-3"></div>
+    <div class="particle particle-4"></div>
+    <div class="particle particle-5"></div>
+    <div class="particle particle-6"></div>
+    <div class="particle particle-7"></div>
+    <div class="particle particle-8"></div>
+    <div class="particle" style="top: 15%; left: 80%; animation-delay: 0.3s;"></div>
+    <div class="particle" style="top: 85%; right: 80%; animation-delay: 2.5s;"></div>
+    <div class="particle" style="top: 60%; left: 10%; animation-delay: 1.2s;"></div>
+    <div class="particle" style="top: 40%; right: 15%; animation-delay: 1.8s;"></div>
+    <div class="particle" style="top: 25%; left: 60%; animation-delay: 0.8s;"></div>
+    <div class="particle" style="bottom: 25%; right: 60%; animation-delay: 2.2s;"></div>
+    
+    <div class="container">
+        <!-- Header -->
+        <header class="page-header">
+            <div class="header-nav">
+                <button class="back-button" onclick="goHome()">
+                    <i class="fas fa-arrow-right"></i>
+                    العودة
+                </button>
+                
+                <div class="page-title">
+                    <i class="fas fa-heart"></i>
+                    <h1>من أحب</h1>
+                </div>
+            </div>
+        </header>
+
+        <!-- Instructions -->
+        <section class="instructions" id="instructions">
+            <div class="cyberpunk-card instruction-card love-card">
+                <i class="fas fa-heart instruction-icon love-icon"></i>
+                <h2>اكتشف الحب</h2>
+                <p>ضع إصبعك على البصمة واكتشف الحرف الأول من اسم الشخص الذي تحبه</p>
+            </div>
+        </section>
+
+        <!-- Scanning Area -->
+        <section class="scanning-area">
+            <div class="scanner-container">
+                <!-- Love Magic Circles -->
+                <div class="magic-circle love-circle-1" id="love-circle1"></div>
+                <div class="magic-circle love-circle-2" id="love-circle2"></div>
+                <div class="magic-circle love-circle-3" id="love-circle3"></div>
+                
+                <!-- Heart Particles -->
+                <div class="heart-particles" id="heart-particles">
+                    <i class="fas fa-heart heart-particle heart-1"></i>
+                    <i class="fas fa-heart heart-particle heart-2"></i>
+                    <i class="fas fa-heart heart-particle heart-3"></i>
+                    <i class="fas fa-heart heart-particle heart-4"></i>
+                    <i class="fas fa-heart heart-particle heart-5"></i>
+                    <i class="fas fa-heart heart-particle heart-6"></i>
+                </div>
+                
+                <!-- Fingerprint Scanner -->
+                <div class="fingerprint love-scanner" id="fingerprint-scanner" onclick="startLoveScan()">
+                    <i class="fas fa-fingerprint"></i>
+                    <div class="scan-progress love-progress" id="scan-progress"></div>
+                    <svg class="progress-ring" id="progress-ring">
+                        <circle cx="50%" cy="50%" r="45%" fill="none" stroke="var(--neon-pink)" stroke-width="3" stroke-dasharray="0 628"></circle>
+                    </svg>
+                </div>
+                
+                <!-- Scanning Status -->
+                <div class="scanning-status love-status" id="scanning-status">
+                    <div class="status-card love-status-card">
+                        <div class="status-dot-small love-dot"></div>
+                        <span id="status-text">جاري البحث عن الحب... <span id="progress-percent">0</span>%</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Result Modal -->
+    <div class="result-modal love-modal" id="result-modal">
+        <div class="result-box love-result-box">
+            <!-- Decorative Elements around result -->
+            <div class="result-decoration love-decoration-1"></div>
+            <div class="result-decoration love-decoration-2"></div>
+            <div class="result-decoration love-decoration-3"></div>
+            
+            <!-- Surprise Animation -->
+            <div class="surprise-animation" id="surprise-animation">
+                <i class="fas fa-heart surprise-heart"></i>
+                <div class="surprise-text">مفاجأة!</div>
+            </div>
+            
+            <i class="fas fa-heart result-icon love-result-icon"></i>
+            <h2>الحرف المكشوف</h2>
+            
+            <!-- Glowing Letter Box -->
+            <div class="letter-box" id="letter-box">
+                <div class="letter-glow"></div>
+                <div class="result-letter" id="result-letter">A</div>
+                <div class="neon-border"></div>
+            </div>
+            
+            <p class="result-description love-description" id="result-description">
+                هذا هو الحرف الأول من اسم الشخص الذي تحبه
+            </p>
+            
+            <div class="result-buttons">
+                <button class="cyberpunk-button love-button" onclick="resetLoveScan()">
+                    اكتشاف جديد
+                </button>
+                <button class="cyberpunk-button secondary love-secondary" onclick="goHome()">
+                    العودة للرئيسية
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="love-detection.js"></script>
+</body>
+</html>
+

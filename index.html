@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tick</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Cyberpunk Grid Background -->
+    <div class="cyberpunk-grid"></div>
+    
+    <!-- Decorative Elements -->
+    <div class="cyberpunk-decoration top-10 left-10"></div>
+    <div class="cyberpunk-decoration top-20 right-20 rotate-45"></div>
+    <div class="cyberpunk-decoration bottom-10 left-1/4 rotate-90"></div>
+    <div class="cyberpunk-decoration bottom-20 right-1/3 rotate-minus-45"></div>
+    
+    <!-- Floating Particles -->
+    <div class="particle particle-1"></div>
+    <div class="particle particle-2"></div>
+    <div class="particle particle-3"></div>
+    <div class="particle particle-4"></div>
+    <div class="particle particle-5"></div>
+    <div class="particle particle-6"></div>
+    <div class="particle particle-7"></div>
+    <div class="particle particle-8"></div>
+    
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1 class="cyberpunk-title">TICK</h1>
+            <div class="subtitle">
+                <i class="fas fa-bolt"></i>
+                <span>كشف الكذب - من احب</span>
+                <i class="fas fa-bolt"></i>
+            </div>
+            <div class="title-line"></div>
+        </header>
+
+        <!-- Main Cards -->
+        <main class="main-content">
+            <div class="cards-container">
+                <!-- Lie Detection Card -->
+                <div class="cyberpunk-card" id="lie-card">
+                    <div class="card-content">
+                        <div class="card-icon">
+                            <i class="fas fa-shield-alt"></i>
+                            <div class="status-dot status-active"></div>
+                        </div>
+                        
+                        <h2 class="card-title">كشف الكذب</h2>
+                        
+                        <p class="card-description">
+                            تقنية متقدمة لكشف الحقيقة من خلال تحليل البصمة الحيوية
+                        </p>
+                        
+                        <div class="status-indicator">
+                            <div class="status-dot-small"></div>
+                            <span>نشط</span>
+                        </div>
+                        
+                        <button class="cyberpunk-button" onclick="goToLieDetection()">
+                            <i class="fas fa-fingerprint"></i>
+                            ابدأ الآن
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Love Detection Card -->
+                <div class="cyberpunk-card" id="love-card">
+                    <div class="card-content">
+                        <div class="card-icon">
+                            <i class="fas fa-heart"></i>
+                            <div class="status-dot status-ready"></div>
+                        </div>
+                        
+                        <h2 class="card-title">من أحب</h2>
+                        
+                        <p class="card-description">
+                            اكتشف الحرف الأول من اسم الشخص الذي تحبه بتقنية المستقبل
+                        </p>
+                        
+                        <div class="status-indicator">
+                            <div class="status-dot-small status-pink"></div>
+                            <span>جاهز</span>
+                        </div>
+                        
+                        <button class="cyberpunk-button" onclick="goToLoveDetection()">
+                            <i class="fas fa-heart"></i>
+                            ابدأ الآن
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer Info -->
+        <footer class="footer">
+            <div class="footer-info">
+                <div class="status-dot-small"></div>
+                <span>تقنية الذكاء الاصطناعي المتقدمة</span>
+            </div>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
